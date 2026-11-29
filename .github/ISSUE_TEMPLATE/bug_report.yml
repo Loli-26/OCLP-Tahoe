@@ -1,83 +1,46 @@
-name: Bug Report
-description: Report a bug, boot failure, or root-patching issue in OCLP-Tahoe
+#### name: Bug Report
+about: Report a bug, boot failure, or root-patching issue in OCLP-Tahoe
 title: "[Bug]: "
-labels:
+labels: bug
+assignees: ''
 
-* bug
-body:
-* type: markdown
-attributes:
-value: |
-Thanks for testing OCLP-Tahoe! Please fill out the details below so we can reproduce and fix the issue.
-* type: input
-id: mac-model
-attributes:
-label: Mac Model Identifier
-description: Find this in System Information -> Hardware Overview (e.g., MacBookPro11,4, iMac18,3, MacPro6,1).
-placeholder: "e.g., MacBookPro11,4"
-validations:
-required: true
-* type: input
-id: macos-version
-attributes:
-label: macOS Version and Build Number
-description: Click the macOS version in About This Mac -> System Report to see the build number.
-placeholder: "e.g., macOS 26.0 (25A5279m)"
-validations:
-required: true
-* type: input
-id: gpu-hardware
-attributes:
-label: Graphics Hardware (iGPU / dGPU)
-description: List all GPUs installed in the system.
-placeholder: "e.g., Intel Iris Pro 5200 (Haswell) / AMD Radeon R9 M370X"
-validations:
-required: true
-* type: dropdown
-id: stage
-attributes:
-label: Where did the issue happen?
-options:
-- Building or Installing OpenCore EFI
-- Booting macOS 26 (Kernel Panic or Verbose Hang)
-- Applying Root Patches (GUI, KDK, or Metal)
-- Post-Install Hardware (Graphics Acceleration, Wi-Fi, Bluetooth, Audio, Sleep)
-- Other
-validations:
-required: true
-* type: textarea
-id: description
-attributes:
-label: What happened?
-description: Describe the bug clearly, including any panic messages or error text.
-placeholder: "Describe what occurred and what you expected to happen..."
-validations:
-required: true
-* type: textarea
-id: steps
-attributes:
-label: Steps to Reproduce
-description: How can we trigger this exact behavior?
-value: |
+#### Mac Model & Hardware
+
+* **Mac Model Identifier:** (e.g., MacBookPro11,4, iMac18,3, MacPro6,1)
+* **macOS Version & Build:** (e.g., macOS 26.0 (25A5279m))
+* **Graphics Hardware (iGPU / dGPU):** (e.g., Intel Iris Pro 5200 (Haswell))
+
+#### Where Did the Issue Happen?
+
+* [ ] Building / Installing OpenCore EFI
+* [ ] Booting macOS 26 (Kernel Panic / Verbose Hang)
+* [ ] Applying Root Patches (GUI / KDK / Metal)
+* [ ] Post-Install Hardware (Graphics Acceleration, Wi-Fi, Bluetooth, Audio, Sleep)
+* [ ] Other
+
+#### What Happened?
+
+Describe the bug clearly, including any kernel panic text or error messages. 
+
+#### Steps to Reproduce
+
 1. Open OCLP-Tahoe and click '...'
-2. Reboot or apply patches
+2. Reboot / apply root patches
 3. See error
-validations:
-required: true
-* type: textarea
-id: logs
-attributes:
-label: OCLP Log or Panic Report
-description: Paste your OpenCore-Patcher log (from /Users/Shared/) or upload a photo of the verbose panic screen.
-render: text
-validations:
-required: false
-* type: checkboxes
-id: checklist
-attributes:
-label: Pre-Submission Checklist
-options:
-- label: I tested with the latest commit from this OCLP-Tahoe fork.
-required: true
-- label: I searched existing issues to make sure this is not a duplicate.
-required: true
+
+#### OCLP Log / Panic Photo
+
+Paste your OpenCore-Patcher log (from /Users/Shared/) or drag-and-drop a photo of the verbose panic screen below: 
+
+text
+
+Paste log output here
+
+Use code with caution.
+
+Copy code text to clipboard.
+
+#### Pre-Submission Checklist
+
+* [ ] I tested with the latest commit from this OCLP-Tahoe fork.
+* [ ] I searched existing issues to make sure this is not a duplicate.
