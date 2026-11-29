@@ -8,13 +8,12 @@ from curses.ascii import isdigit
 
 
 class os_data(enum.IntEnum):
-    # OS Versions, Based off Major Kernel Version
+    # OS Versions, Based off Major Kernel Version  
 
     sonoma =        23
     sequoia =       24
     tahoe =         25
     max_os =        99
-
 
 class os_conversion:
 
