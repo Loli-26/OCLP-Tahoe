@@ -1,13 +1,14 @@
 name: Bug Report
 description: Report a bug, boot failure, or root-patching issue in OCLP-Tahoe
 title: "[Bug]: "
-labels: ["bug", "triage"]
-body: 
+labels: 
 
+* bug
+body:
 * type: markdown
 attributes:
 value: |
-Thanks for testing **OCLP-Tahoe**! Please fill out the details below so we can reproduce and fix the issue.
+Thanks for testing OCLP-Tahoe! Please fill out the details below so we can reproduce and fix the issue.
 * type: input
 id: mac-model
 attributes:
@@ -19,7 +20,7 @@ required: true
 * type: input
 id: macos-version
 attributes:
-label: macOS Version & Build Number
+label: macOS Version and Build Number
 description: Click the macOS version in About This Mac -> System Report to see the build number.
 placeholder: "e.g., macOS 26.0 (25A5279m)"
 validations:
@@ -37,9 +38,9 @@ id: stage
 attributes:
 label: Where did the issue happen?
 options:
-- Building / Installing OpenCore EFI
-- Booting macOS 26 (Kernel Panic / Verbose Hang)
-- Applying Root Patches (GUI / KDK / Metal)
+- Building or Installing OpenCore EFI
+- Booting macOS 26 (Kernel Panic or Verbose Hang)
+- Applying Root Patches (GUI, KDK, or Metal)
 - Post-Install Hardware (Graphics Acceleration, Wi-Fi, Bluetooth, Audio, Sleep)
 - Other
 validations:
@@ -59,14 +60,14 @@ label: Steps to Reproduce
 description: How can we trigger this exact behavior?
 value: |
 1. Open OCLP-Tahoe and click '...'
-2. Reboot / apply patches
+2. Reboot or apply patches
 3. See error
 validations:
 required: true
 * type: textarea
 id: logs
 attributes:
-label: OCLP Log / Panic Report
+label: OCLP Log or Panic Report
 description: Paste your OpenCore-Patcher log (from /Users/Shared/) or upload a photo of the verbose panic screen.
 render: text
 validations:
