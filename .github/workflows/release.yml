@@ -1,0 +1,101 @@
+name: Build & Publish OCLP-Tahoe Release
+
+on:
+  push:
+    branches:
+      - main
+      - T2-Mac-Testing
+    paths:
+      - "opencore_legacy_patcher/**"
+      - "payloads/**"
+      - "*.spec"
+      - "Build-Project.command"
+      - "requirements.txt"
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: "Mark this GitHub release as a pre-release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-14-intel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Read version from constants.py
+        id: version
+        run: |
+          VER=$(python -c "import re; txt = open('opencore_legacy_patcher/constants.py').read(); print(re.search(r'self\.patcher_version:\s*str\s*=\s*\"([^\"]+)\"', txt).group(1))")
+          if [ "${{ github.ref_name }}" = "T2-Mac-Testing" ]; then
+            TAG="v${VER}-t2-beta.${{ github.run_number }}"
+            IS_PRE="true"
+          else
+            TAG="v${VER}"
+            IS_PRE="${{ github.event.inputs.prerelease || 'false' }}"
+          fi
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
+          echo "Detected version ${VER} -> tag ${TAG}"
+
+      - name: Check if release tag already exists
+        id: check_tag
+        run: |
+          if git rev-parse "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ensure x86_64 target in PyInstaller spec
+        if: steps.check_tag.outputs.exists == 'false'
+        run: |
+          sed -i '' "s/'universal2'/'x86_64'/g; s/\"universal2\"/\"x86_64\"/g" *.spec
+          sed -i '' '/CFBundleIconName/d' OpenCore-Patcher-GUI.spec
+
+      - name: Build OCLP-Tahoe.app
+        if: steps.check_tag.outputs.exists == 'false'
+        run: |
+          python Build-Project.command
+          if [ -f "payloads/Icon/AppIcons/OC-Patcher.icns" ]; then
+            cp payloads/Icon/AppIcons/OC-Patcher.icns dist/*.app/Contents/Resources/OC-Patcher.icns
+            find dist/*.app -name "OC-Patcher.icns" -exec cp payloads/Icon/AppIcons/OC-Patcher.icns {} \;
+          fi
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" dist/*.app/Contents/Info.plist 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile OC-Patcher.icns" dist/*.app/Contents/Info.plist
+          codesign --force --deep --sign - dist/*.app
+
+      - name: Package release ZIP with ditto
+        if: steps.check_tag.outputs.exists == 'false'
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/*.app "dist/OCLP-Tahoe-${{ steps.version.outputs.tag }}.zip"
+          ls -lh "dist/OCLP-Tahoe-${{ steps.version.outputs.tag }}.zip"
+
+      - name: Create tag and GitHub Release
+        if: steps.check_tag.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: "OCLP-Tahoe ${{ steps.version.outputs.tag }}"
+          prerelease: ${{ steps.version.outputs.prerelease == 'true' }}
+          generate_release_notes: true
+          files: dist/OCLP-Tahoe-${{ steps.version.outputs.tag }}.zip
