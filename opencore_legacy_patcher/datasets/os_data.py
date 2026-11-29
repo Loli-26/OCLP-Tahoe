@@ -9,12 +9,31 @@ from curses.ascii import isdigit
 
 class os_data(enum.IntEnum):
     # OS Versions, Based off Major Kernel Version  
+class os_data(enum.IntEnum):
+    cheetah       = 4
+    puma          = 5
+    jaguar        = 6
+    panther       = 7
+    tiger         = 8
+    leopard       = 9
+    snow_leopard  = 10
+    lion          = 11
+    mountain_lion = 12
+    mavericks     = 13
+    yosemite      = 14
+    el_capitan    = 15
+    sierra        = 16
+    high_sierra   = 17
+    mojave        = 18
+    catalina      = 19
+    big_sur       = 20
+    monterey      = 21
+    ventura       = 22
+    sonoma        = 23
+    sequoia       = 24
+    tahoe         = 25
 
-    sonoma =        23
-    sequoia =       24
-    tahoe =         25
-    max_os =        99
-
+    
 class os_conversion:
 
     def os_to_kernel(os: str) -> int:
