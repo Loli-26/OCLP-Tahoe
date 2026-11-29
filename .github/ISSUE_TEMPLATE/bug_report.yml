@@ -1,46 +1,54 @@
-#### name: Bug Report
-about: Report a bug, boot failure, or root-patching issue in OCLP-Tahoe
+name: Bug Report
+description: Report a bug or boot failure in OCLP-Tahoe
 title: "[Bug]: "
-labels: bug
-assignees: ''
+labels: 
 
-#### Mac Model & Hardware
-
-* **Mac Model Identifier:** (e.g., MacBookPro11,4, iMac18,3, MacPro6,1)
-* **macOS Version & Build:** (e.g., macOS 26.0 (25A5279m))
-* **Graphics Hardware (iGPU / dGPU):** (e.g., Intel Iris Pro 5200 (Haswell))
-
-#### Where Did the Issue Happen?
-
-* [ ] Building / Installing OpenCore EFI
-* [ ] Booting macOS 26 (Kernel Panic / Verbose Hang)
-* [ ] Applying Root Patches (GUI / KDK / Metal)
-* [ ] Post-Install Hardware (Graphics Acceleration, Wi-Fi, Bluetooth, Audio, Sleep)
-* [ ] Other
-
-#### What Happened?
-
-Describe the bug clearly, including any kernel panic text or error messages. 
-
-#### Steps to Reproduce
-
-1. Open OCLP-Tahoe and click '...'
-2. Reboot / apply root patches
-3. See error
-
-#### OCLP Log / Panic Photo
-
-Paste your OpenCore-Patcher log (from /Users/Shared/) or drag-and-drop a photo of the verbose panic screen below: 
-
-text
-
-Paste log output here
-
-Use code with caution.
-
-Copy code text to clipboard.
-
-#### Pre-Submission Checklist
-
-* [ ] I tested with the latest commit from this OCLP-Tahoe fork.
-* [ ] I searched existing issues to make sure this is not a duplicate.
+* bug
+body:
+* type: input
+id: mac-model
+attributes:
+label: Mac Model Identifier
+placeholder: "MacBookPro11,4"
+validations:
+required: true
+* type: input
+id: macos-version
+attributes:
+label: macOS Version and Build
+placeholder: "macOS 26.0 (25A5279m)"
+validations:
+required: true
+* type: input
+id: gpu-hardware
+attributes:
+label: Graphics Hardware
+placeholder: "Intel Iris Pro 5200 (Haswell)"
+validations:
+required: true
+* type: dropdown
+id: stage
+attributes:
+label: Where did the issue happen
+options:
+- Building or Installing OpenCore EFI
+- Booting macOS 26
+- Applying Root Patches
+- Post-Install Hardware
+- Other
+validations:
+required: true
+* type: textarea
+id: description
+attributes:
+label: What happened
+placeholder: "Describe the bug and any error messages"
+validations:
+required: true
+* type: textarea
+id: logs
+attributes:
+label: OCLP Log or Panic Details
+placeholder: "Paste your log from /Users/Shared/ or describe the panic"
+validations:
+required: false
