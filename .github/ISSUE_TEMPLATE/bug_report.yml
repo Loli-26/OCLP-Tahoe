@@ -1,54 +1,52 @@
 name: Bug Report
 description: Report a bug or boot failure in OCLP-Tahoe
 title: "[Bug]: "
-labels: 
-
-* bug
+labels: [bug]
 body:
-* type: input
-id: mac-model
-attributes:
-label: Mac Model Identifier
-placeholder: "MacBookPro11,4"
-validations:
-required: true
-* type: input
-id: macos-version
-attributes:
-label: macOS Version and Build
-placeholder: "macOS 26.0 (25A5279m)"
-validations:
-required: true
-* type: input
-id: gpu-hardware
-attributes:
-label: Graphics Hardware
-placeholder: "Intel Iris Pro 5200 (Haswell)"
-validations:
-required: true
-* type: dropdown
-id: stage
-attributes:
-label: Where did the issue happen
-options:
-- Building or Installing OpenCore EFI
-- Booting macOS 26
-- Applying Root Patches
-- Post-Install Hardware
-- Other
-validations:
-required: true
-* type: textarea
-id: description
-attributes:
-label: What happened
-placeholder: "Describe the bug and any error messages"
-validations:
-required: true
-* type: textarea
-id: logs
-attributes:
-label: OCLP Log or Panic Details
-placeholder: "Paste your log from /Users/Shared/ or describe the panic"
-validations:
-required: false
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac Model Identifier
+      placeholder: "MacBookPro11,4"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS Version and Build
+      placeholder: "macOS 26.0 (25A5279m)"
+    validations:
+      required: true
+  - type: input
+    id: gpu-hardware
+    attributes:
+      label: Graphics Hardware
+      placeholder: "Intel Iris Pro 5200 (Haswell)"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did the issue happen
+      options:
+        - Building or Installing OpenCore EFI
+        - Booting macOS 26
+        - Applying Root Patches
+        - Post-Install Hardware
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      placeholder: "Describe the bug and any error messages"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: OCLP Log or Panic Details
+      placeholder: "Paste your log from /Users/Shared/ or describe the panic"
+    validations:
+      required: false
