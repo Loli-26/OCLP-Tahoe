@@ -1,4 +1,4 @@
-cat << 'EOF' > opencore_legacy_patcher/wx_gui/gui_build.py
+
 """
 gui_build.py: Generate UI for Building OpenCore
 """
