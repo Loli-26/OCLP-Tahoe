@@ -4,13 +4,14 @@ on:
   push:
     branches:
       - main
-      - T2-Mac-Testing
+      - T2-Mac-Testing-branch
     paths:
       - "opencore_legacy_patcher/**"
       - "payloads/**"
       - "*.spec"
       - "Build-Project.command"
       - "requirements.txt"
+      - ".github/workflows/release.yml"
   workflow_dispatch:
     inputs:
       prerelease:
@@ -25,7 +26,6 @@ permissions:
 jobs:
   build-and-release:
     runs-on: macos-15-intel
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -46,17 +46,16 @@ jobs:
         id: version
         run: |
           VER=$(python -c "import re; txt = open('opencore_legacy_patcher/constants.py').read(); print(re.search(r'self\.patcher_version:\s*str\s*=\s*\"([^\"]+)\"', txt).group(1))")
-          if [ "${{ github.ref_name }}" = "T2-Mac-Testing" ]; then
+          if [ "${{ github.ref_name }}" = "T2-Mac-Testing-branch" ]; then
             TAG="v${VER}-t2-beta.${{ github.run_number }}"
-            IS_PRE="true"
           else
             TAG="v${VER}"
-            IS_PRE="${{ github.event.inputs.prerelease || 'false' }}"
           fi
+          IS_PRE="${{ github.event.inputs.prerelease || 'false' }}"
           echo "ver=${VER}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${IS_PRE}" >> "$GITHUB_OUTPUT"
-          echo "Detected version ${VER} -> tag ${TAG}"
+          echo "Branch ${{ github.ref_name }} | Version ${VER} -> tag ${TAG}"
 
       - name: Check if release tag already exists
         id: check_tag
